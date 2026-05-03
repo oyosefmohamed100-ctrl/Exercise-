@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitHub | دليل التمارين الشامل</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080810;
+  --surface: #10101c;
+  --surface2: #18182a;
+  --surface3: #202035;
+  --accent: #00e5ff;
+  --accent2: #ff6b35;
+  --accent3: #7c3aed;
+  --green: #22c55e;
+  --yellow: #eab308;
+  --red: #ef4444;
+  --pink: #ec4899;
+  --text: #e8e8f5;
+  --text-dim: #7777a0;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(0,229,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,0.02) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;z-index:0;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:200;background:rgba(8,8,16,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border2);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.logo{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:4px;background:linear-gradient(135deg,var(--accent),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;flex-shrink:0;}
+.logo span{-webkit-text-fill-color:var(--accent2);}
+
+.header-search{flex:1;max-width:400px;position:relative;}
+.header-search input{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:10px;padding:10px 16px 10px 40px;color:var(--text);font-family:'Cairo',sans-serif;font-size:14px;outline:none;transition:border-color 0.2s;}
+.header-search input:focus{border-color:var(--accent);}
+.header-search input::placeholder{color:var(--text-dim);}
+.header-search .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:16px;}
+
+/* SIDEBAR */
+.layout{display:flex;min-height:calc(100vh - 65px);position:relative;z-index:1;}
+.sidebar{width:240px;flex-shrink:0;background:var(--surface);border-left:1px solid var(--border);padding:20px 0;position:sticky;top:65px;height:calc(100vh - 65px);overflow-y:auto;}
+.sidebar-section{padding:0 16px;margin-bottom:24px;}
+.sidebar-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);padding:0 8px;margin-bottom:8px;}
+.sidebar-btn{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;border:none;background:transparent;color:var(--text-dim);font-family:'Cairo',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;text-align:right;}
+.sidebar-btn:hover{background:var(--surface2);color:var(--text);}
+.sidebar-btn.active{background:rgba(0,229,255,0.1);color:var(--accent);border:1px solid rgba(0,229,255,0.2);}
+.sidebar-btn .icon{font-size:18px;width:24px;text-align:center;}
+.sidebar-btn .count{margin-right:auto;background:var(--surface3);padding:2px 8px;border-radius:20px;font-size:11px;color:var(--text-dim);}
+.sidebar-btn.active .count{background:rgba(0,229,255,0.15);color:var(--accent);}
+
+.divider{height:1px;background:var(--border);margin:8px 16px;}
+
+/* FILTER CHIPS */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--border);}
+.chip{padding:6px 14px;border-radius:100px;border:1px solid var(--border2);background:transparent;color:var(--text-dim);font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.chip.active{border-color:var(--accent);color:var(--accent);background:rgba(0,229,255,0.08);}
+.chip:hover:not(.active){border-color:var(--border2);color:var(--text);background:var(--surface2);}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;max-height:calc(100vh - 65px);}
+.main-inner{padding:24px;}
+
+/* HERO BANNER */
+.hero-banner{background:linear-gradient(135deg,var(--surface2),var(--surface3));border:1px solid var(--border2);border-radius:20px;padding:32px;margin-bottom:28px;position:relative;overflow:hidden;}
+.hero-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,255,0.08),transparent 70%);pointer-events:none;}
+.hero-banner h1{font-size:clamp(24px,4vw,42px);font-weight:900;line-height:1.1;margin-bottom:10px;}
+.hero-banner h1 em{font-style:normal;color:var(--accent);}
+.hero-banner p{color:var(--text-dim);font-size:15px;max-width:500px;}
+.stats-row{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;}
+.stat-num{font-size:28px;font-weight:900;color:var(--accent);}
+.stat-label{font-size:12px;color:var(--text-dim);}
+
+/* SECTION TITLE */
+.sec-title{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.sec-title h2{font-size:20px;font-weight:800;white-space:nowrap;}
+.sec-title .line{flex:1;height:1px;background:var(--border);}
+.sec-title .badge{padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;white-space:nowrap;}
+
+/* CARDS */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:32px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.25s;}
+.card:hover{border-color:rgba(0,229,255,0.25);transform:translateY(-3px);box-shadow:0 16px 48px rgba(0,0,0,0.5);}
+.card-bar{height:3px;}
+.card-body{padding:18px;}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;}
+.card-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;}
+.card-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.level-dots{display:flex;gap:3px;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border2);}
+.dot.on{background:var(--accent);}
+.equip-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:100px;}
+.card h3{font-size:16px;font-weight:800;margin-bottom:5px;}
+.card-desc{color:var(--text-dim);font-size:12px;line-height:1.6;margin-bottom:12px;}
+.card-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{padding:3px 9px;border-radius:100px;font-size:10px;font-weight:600;background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);}
+.card-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 18px;border-top:1px solid var(--border);background:var(--surface2);}
+.card-footer span{font-size:11px;color:var(--text-dim);}
+.card-footer strong{color:var(--text);font-weight:700;}
+.see-btn{padding:6px 13px;border-radius:8px;background:var(--accent);color:#000;font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;border:none;cursor:pointer;transition:opacity 0.2s;}
+.see-btn:hover{opacity:0.8;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.88);backdrop-filter:blur(12px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid rgba(0,229,255,0.15);border-radius:22px;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;transform:translateY(24px);transition:transform 0.3s;}
+.modal-overlay.open .modal{transform:translateY(0);}
+.modal-hd{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--surface);z-index:10;border-bottom:1px solid var(--border);}
+.modal-hd h2{font-size:20px;font-weight:900;}
+.close-btn{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;}
+.close-btn:hover{background:var(--accent);color:#000;border-color:var(--accent);}
+.modal-bd{padding:24px;}
+
+/* VIDEO */
+.video-wrap{border-radius:14px;overflow:hidden;margin-bottom:24px;background:#000;aspect-ratio:16/9;width:100%;}
+.video-wrap iframe{width:100%;height:100%;border:none;display:block;}
+
+.modal-sec{margin-bottom:24px;}
+.modal-sec h4{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;}
+.steps{display:flex;flex-direction:column;gap:8px;}
+.step{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:var(--surface2);border-radius:11px;border:1px solid var(--border);}
+.step-n{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#000;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step p{font-size:13px;line-height:1.6;color:var(--text-dim);padding-top:2px;}
+.prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;}
+.prog-card{padding:12px;background:var(--surface2);border-radius:11px;border:1px solid var(--border);}
+.prog-lv{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.lv1{color:var(--green);}
+.lv2{color:var(--yellow);}
+.lv3{color:var(--accent2);}
+.lv4{color:var(--red);}
+.prog-card p{font-size:12px;color:var(--text-dim);line-height:1.5;}
+.tips{display:flex;flex-direction:column;gap:7px;}
+.tip{display:flex;gap:8px;font-size:13px;color:var(--text-dim);line-height:1.5;}
+.tip::before{content:'✦';color:var(--accent);font-size:9px;padding-top:4px;flex-shrink:0;}
+
+.muscles-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.muscle-tag{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:700;}
+.muscle-primary{background:rgba(0,229,255,0.12);color:var(--accent);border:1px solid rgba(0,229,255,0.25);}
+.muscle-secondary{background:var(--surface2);color:var(--text-dim);border:1px solid var(--border);}
+
+.no-results{text-align:center;padding:80px 20px;color:var(--text-dim);grid-column:1/-1;}
+.no-results .em{font-size:52px;margin-bottom:16px;}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--surface3);border-radius:3px;}
+
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .stats-row{gap:16px;}
+  .prog-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:480px){
+  .cards-grid{grid-template-columns:1fr;}
+  header{padding:12px 16px;}
+  .main-inner{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">FIT<span>H</span>UB</div>
+  <div class="header-search">
+    <span class="si">🔍</span>
+    <input type="text" placeholder="ابحث عن تمرين..." id="searchInput" oninput="render()">
+  </div>
+</header>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label">الأقسام</div>
+      <button class="sidebar-btn active" onclick="setTab('all',this)">
+        <span class="icon">💪</span> كل التمارين <span class="count" id="cnt-all">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('chest',this)">
+        <span class="icon">🫀</span> الصدر <span class="count" id="cnt-chest">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('back',this)">
+        <span class="icon">🔙</span> الظهر <span class="count" id="cnt-back">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('shoulders',this)">
+        <span class="icon">🏋️</span> الأكتاف <span class="count" id="cnt-shoulders">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('arms',this)">
+        <span class="icon">💪</span> الذراعين <span class="count" id="cnt-arms">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('legs',this)">
+        <span class="icon">🦵</span> الأرجل <span class="count" id="cnt-legs">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('core',this)">
+        <span class="icon">🌀</span> الكور <span class="count" id="cnt-core">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('static',this)">
+        <span class="icon">🧘</span> إطالة ثابتة <span class="count" id="cnt-static">0</span>
+      </button>
+      <button class="sidebar-btn" onclick="setTab('dynamic',this)">
+        <span class="icon">🔄</span> إطالة حركية <span class="count" id="cnt-dynamic">0</span>
+      </button>
+    </div>
+    <div class="divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">المعدات</div>
+      <button class="sidebar-btn" onclick="setEquip('all',this)" id="eq-all" style="color:var(--accent);">
+        <span class="icon">✅</span> الكل
+      </button>
+      <button class="sidebar-btn" onclick="setEquip('bodyweight',this)" id="eq-bodyweight">
+        <span class="icon">🤸</span> بدون معدات
+      </button>
+      <button class="sidebar-btn" onclick="setEquip('dumbbell',this)" id="eq-dumbbell">
+        <span class="icon">🏋️</span> دمبلز
+      </button>
+      <button class="sidebar-btn" onclick="setEquip('barbell',this)" id="eq-barbell">
+        <span class="icon">⚡</span> بارات
+      </button>
+      <button class="sidebar-btn" onclick="setEquip('machine',this)" id="eq-machine">
+        <span class="icon">🔧</span> أجهزة
+      </button>
+      <button class="sidebar-btn" onclick="setEquip('cable',this)" id="eq-cable">
+        <span class="icon">🔗</span> كيبل
+      </button>
+    </div>
+    <div class="divider"></div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">المستوى</div>
+      <button class="sidebar-btn" onclick="setLevel('all',this)" id="lv-all" style="color:var(--accent);">
+        <span class="icon">🌟</span> الكل
+      </button>
+      <button class="sidebar-btn" onclick="setLevel('1',this)" id="lv-1">
+        <span class="icon">🟢</span> مبتدئ
+      </button>
+      <button class="sidebar-btn" onclick="setLevel('2',this)" id="lv-2">
+        <span class="icon">🟡</span> متوسط
+      </button>
+      <button class="sidebar-btn" onclick="setLevel('3',this)" id="lv-3">
+        <span class="icon">🔴</span> متقدم
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-inner">
+
+      <!-- HERO -->
+      <div class="hero-banner">
+        <h1>دليلك <em>الشامل</em><br>لكل تمارين الجسم</h1>
+        <p>من مبتدئ لمحترف — شرح كامل، بروجريشن واضح، وفيديو لكل تمرين</p>
+        <div class="stats-row">
+          <div class="stat"><span class="stat-num" id="totalCount">0</span><span class="stat-label">تمرين</span></div>
+          <div class="stat"><span class="stat-num">9</span><span class="stat-label">قسم</span></div>
+          <div class="stat"><span class="stat-num">5</span><span class="stat-label">نوع معدات</span></div>
+          <div class="stat"><span class="stat-num">3</span><span class="stat-label">مستويات</span></div>
+        </div>
+      </div>
+
+      <!-- FILTER CHIPS -->
+      <div class="filter-row" id="filterRow" style="margin-bottom:20px;border-radius:12px;border:1px solid var(--border);background:var(--surface);">
+        <!-- filled by JS -->
+      </div>
+
+      <div id="container"></div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-hd">
+      <h2 id="mTitle"></h2>
+      <button class="close-btn" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-bd" id="mBody"></div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+const exercises = [
+
+// ─────────── CHEST ───────────
+{id:1,type:'chest',icon:'🫀',name:'Push-Up (ضغط)',equip:'bodyweight',level:1,
+ muscle:['الصدر'],sec:['الكتف الأمامي','الترايسبس'],
+ desc:'الملك بلا تاج — تمرين الصدر الأساسي بدون أي معدات',
+ tags:['صدر','ترايسبس','كتف'],duration:'8-15 تكرار',
+ video:'https://www.youtube.com/embed/IODxDxX7oi4',
+ steps:['ابدأ من وضعية الضغط: يديك عرض الكتفين أو أوسع قليلاً','جسمك خط مستقيم من الرأس للعقب','شدّ عضلات البطن والمؤخرة','انزل ببطء حتى صدرك يلمس الأرض تقريباً','ارفع بقوة مع الزفير'],
+ prog:[{lv:'🟢 مبتدئ',t:'ضغط على الركبتين. 3×8'},{lv:'🟡 متوسط',t:'ضغط كامل. 3×12'},{lv:'🟠 متقدم',t:'ضغط على رجل واحدة. 3×10'},{lv:'🔴 احترافي',t:'Archer Push-up أو بيد واحدة. 3×8 لكل جهة'}],
+ tips:['الكوعين بزاوية 45 درجة من الجسم','لا تسمح لوركيك بالانهيار','الصدر يلمس الأرض للحصول على نطاق حركة كامل']},
+
+{id:2,type:'chest',icon:'🫀',name:'Dumbbell Chest Press',equip:'dumbbell',level:1,
+ muscle:['الصدر'],sec:['الكتف الأمامي','الترايسبس'],
+ desc:'تمرين الضغط بالدمبلز على بنش — يتيح نطاق حركة أوسع من البار',
+ tags:['صدر','دمبلز','بنش'],duration:'8-12 تكرار',
+ video:'https://www.youtube.com/embed/VmB1G1K7v94',
+ steps:['استلقِ على البنش مع الدمبلز عند مستوى الصدر','كوعيك بزاوية 45-75 درجة من الجسم','ارفع الدمبلز للأعلى مع اقتراب كفيك من بعض','توقف قليلاً في الأعلى وانقبض','انزل ببطء لما تحس بإطالة في الصدر'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف، تحكم كامل. 3×10'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'أضف pause عند الأسفل. 4×8'},{lv:'🔴 احترافي',t:'1.5 reps أو Tempo 3-1-3. 4×6'}],
+ tips:['الظهر يلمس البنش طول الوقت','لا تقفل الكوعين في الأعلى','اكوع بنفس الزاوية في كل تكرار']},
+
+{id:3,type:'chest',icon:'🫀',name:'Barbell Bench Press',equip:'barbell',level:2,
+ muscle:['الصدر'],sec:['الكتف الأمامي','الترايسبس'],
+ desc:'ملك تمارين القوة — الأساس الذي بُنيت عليه قوة الصدر',
+ tags:['صدر','بار','قوة'],duration:'5-10 تكرار',
+ video:'https://www.youtube.com/embed/SCVCLChPQFY',
+ steps:['استلقِ على البنش وضع عينيك تحت البار مباشرة','امسك البار بأوسع قليلاً من الكتفين','نزّل البار ببطء لمستوى الحلمتين','اضغط للأعلى بزاوية طفيفة للخلف','انفخ صدرك وشدّ لوحَي كتفيك للأسفل'],
+ prog:[{lv:'🟢 مبتدئ',t:'البار فقط (20 كيلو). 3×10'},{lv:'🟡 متوسط',t:'60-80% من وزنك. 4×8'},{lv:'🟠 متقدم',t:'85-90%. 5×5'},{lv:'🔴 احترافي',t:'أكثر من وزن جسمك. 3×3 مع spotter'}],
+ tips:['دايماً وجود Spotter مع الوزن الثقيل','قبضتك تكون محكمة','القدمين على الأرض طول الوقت']},
+
+{id:4,type:'chest',icon:'🫀',name:'Cable Fly (كيبل فلاي)',equip:'cable',level:2,
+ muscle:['الصدر الداخلي'],sec:['الصدر العلوي','الكتف'],
+ desc:'تمرين العزل الأمثل للصدر — يحافظ على التوتر طول نطاق الحركة',
+ tags:['صدر','كيبل','عزل'],duration:'12-15 تكرار',
+ video:'https://www.youtube.com/embed/Iwe6AmxVf7o',
+ steps:['اضبط البكرات على مستوى الكتفين أو أعلى','امسك المقابض وخطوة للأمام','ذراعيك ممدودتان مع انحناء طفيف في الكوع','حرّك ذراعيك للأمام كأنك تعانق شجرة كبيرة','اضغط الصدر في المنتصف وارجع ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف، تعلم الحركة. 3×15'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×12'},{lv:'🟠 متقدم',t:'عكس الاتجاه (من أسفل لأعلى). 4×12'},{lv:'🔴 احترافي',t:'Single arm + دوران جذع. 4×10 لكل جهة'}],
+ tips:['الإحساس في الصدر لا في الكتف','لا تقفل الكوعين','الحركة دايرية وناعمة']},
+
+{id:5,type:'chest',icon:'🫀',name:'Dips (صدر)',equip:'bodyweight',level:2,
+ muscle:['الصدر السفلي'],sec:['الترايسبس','الكتف'],
+ desc:'تمرين قوة وكتلة للصدر السفلي والترايسبس على البارين',
+ tags:['صدر سفلي','ترايسبس','بار'],duration:'8-12 تكرار',
+ video:'https://www.youtube.com/embed/yN6Q1UI_xkE',
+ steps:['ارفع نفسك على البارين مع قفل الكوعين','أمل جسمك للأمام 15-30 درجة','أبعد ذراعيك ببطء وأنزل نفسك','حتى كوعيك يصل 90 درجة أو أكثر','ارجع للأعلى بقوة'],
+ prog:[{lv:'🟢 مبتدئ',t:'Assisted Machine أو Band. 3×10'},{lv:'🟡 متوسط',t:'وزن الجسم. 3×10'},{lv:'🟠 متقدم',t:'أضف وزن إضافي. 4×8'},{lv:'🔴 احترافي',t:'وزن كبير. 4×6 أو Ring Dips'}],
+ tips:['الميل للأمام = تمرين صدر أكثر','الميل للخلف = ترايسبس أكثر','لا تنزل أقل من 90 درجة في البداية']},
+
+// ─────────── BACK ───────────
+{id:6,type:'back',icon:'🔙',name:'Pull-Up (عقلة)',equip:'bodyweight',level:2,
+ muscle:['اللاتيسيموس دورسي'],sec:['البايسبس','الظهر الأوسط'],
+ desc:'الملكة الأولى لتمارين الظهر — تعطيك عرض وقوة لا مثيل لهما',
+ tags:['ظهر','بايسبس','بار'],duration:'5-12 تكرار',
+ video:'https://www.youtube.com/embed/eGo4IYlbE5g',
+ steps:['امسك البار بقبضة عكسية أو طبيعية بعرض الكتفين أو أوسع','اشنق من البار مع تمديد كامل','شدّ لوحَي الكتفين للأسفل والخلف','ارفع نفسك حتى ذقنك يتجاوز البار','انزل ببطء وتحكم'],
+ prog:[{lv:'🟢 مبتدئ',t:'Assisted أو Negative Pull-ups. 3×5'},{lv:'🟡 متوسط',t:'وزن الجسم. 3×8'},{lv:'🟠 متقدم',t:'وزن إضافي أو Archer. 4×6'},{lv:'🔴 احترافي',t:'One Arm Negative أو L-sit Pull-up. 3×5'}],
+ tips:['ابدأ بتنشيط الكتفين قبل الشد','لا تتأرجح','الصدر للأمام أثناء الشد']},
+
+{id:7,type:'back',icon:'🔙',name:'Barbell Row (بار رو)',equip:'barbell',level:2,
+ muscle:['اللاتيسيموس','الروم'],sec:['البايسبس','الظهر السفلي'],
+ desc:'أقوى تمرين لكتلة الظهر الأوسط وسمك الظهر',
+ tags:['ظهر','بار','كتلة'],duration:'6-10 تكرار',
+ video:'https://www.youtube.com/embed/vT2GjY_Umpw',
+ steps:['أمسك البار بعرض الكتفين أو أوسع قليلاً','انحنِ للأمام 45-60 درجة من الوركين','ظهرك مستقيم تماماً','اشد البار نحو سرتك أو أسفل الصدر','ثبّت ثانية وانزل ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف + شرح الحركة. 3×10'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×8'},{lv:'🟠 متقدم',t:'Heavy. 5×5'},{lv:'🔴 احترافي',t:'Pendlay Row أو Yates Row. 4×6'}],
+ tips:['الظهر لازم يبقى مستقيم طول الوقت','الحركة من الكوع مش الرسغ','ضم لوحَي الكتفين في نهاية الحركة']},
+
+{id:8,type:'back',icon:'🔙',name:'Dumbbell Row (دمبل رو)',equip:'dumbbell',level:1,
+ muscle:['اللاتيسيموس','الروم'],sec:['البايسبس'],
+ desc:'تمرين الصف بالدمبل — مثالي للعمل على كل جهة بشكل مستقل',
+ tags:['ظهر','دمبلز','رو'],duration:'10-12 تكرار لكل جهة',
+ video:'https://www.youtube.com/embed/pYcpY20QaE8',
+ steps:['ضع ركبتك ويدك على البنش لدعم ظهرك','أمسك الدمبل بيدك الحرة مع تمديد كامل','اشد الدمبل نحو خاصرتك مع ثني الكوع','ضم كتفك للخلف في نهاية الحركة','انزل ببطء مع تمديد كامل'],
+ prog:[{lv:'🟢 مبتدئ',t:'دمبل خفيف مع تعلم الحركة. 3×10'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'وزن ثقيل Kroc rows style. 4×8'},{lv:'🔴 احترافي',t:'Meadows Row. 4×8 لكل جهة'}],
+ tips:['لا تدوّر جسمك لمساعدة الرفع','الحركة من الظهر لا من البايسبس','خذ نفس عميق قبل كل تكرار']},
+
+{id:9,type:'back',icon:'🔙',name:'Lat Pulldown',equip:'machine',level:1,
+ muscle:['اللاتيسيموس دورسي'],sec:['البايسبس','الروم'],
+ desc:'بديل مثالي للعقلة للمبتدئين — يعمل على نفس العضلات بتحكم أفضل',
+ tags:['ظهر','لات','جهاز'],duration:'10-15 تكرار',
+ video:'https://www.youtube.com/embed/CAwf7n6Luuc',
+ steps:['اجلس وثبّت فخذيك تحت الوسادة','امسك البار بعرض أوسع من الكتفين','أمل جسمك للخلف طفيف (15 درجة)','اشد البار نحو أعلى الصدر','ضم لوحَي الكتفين وارجع ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف مع تعلم الحركة. 3×15'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×12'},{lv:'🟠 متقدم',t:'قبضة ضيقة أو موازية. 4×10'},{lv:'🔴 احترافي',t:'Straight arm pulldown مضاف. 4×12'}],
+ tips:['اشد لأسفل الصدر مش لبطنك','لوحَي الكتفين هيبوا قبل ذراعيك','ارجع للأعلى ببطء للتحكم']},
+
+{id:10,type:'back',icon:'🔙',name:'Deadlift (ديدليفت)',equip:'barbell',level:3,
+ muscle:['الظهر السفلي','الهامسترينج'],sec:['المؤخرة','اللات','الترابيزيوس'],
+ desc:'ملك جميع التمارين — يعمل على الجسم كله ويبني قوة حقيقية',
+ tags:['ظهر','قوة','أرجل','شامل'],duration:'3-6 تكرار',
+ video:'https://www.youtube.com/embed/op9kVnSso6Q',
+ steps:['قف أمام البار مع أقدامك بعرض الوركين','البار فوق رؤوس أصابعك مباشرة','انحنِ وامسك البار بأيدٍ خارج الساقين','ظهرك مستقيم، صدرك للأمام، مؤخرتك للخلف','ارفع بدفع الأرض بقدميك لا بسحب ظهرك'],
+ prog:[{lv:'🟢 مبتدئ',t:'Romanian Deadlift بوزن خفيف. 3×10'},{lv:'🟡 متوسط',t:'Conventional. 70% من وزن جسمك. 3×8'},{lv:'🟠 متقدم',t:'وزن جسمك كاملاً. 4×5'},{lv:'🔴 احترافي',t:'1.5-2x وزن جسمك. 5×3'}],
+ tips:['الظهر المستقيم = الأهم','لا تحدب أسفل ظهرك أبداً','ارتدِ حزام عند الوزن الثقيل']},
+
+// ─────────── SHOULDERS ───────────
+{id:11,type:'shoulders',icon:'🏋️',name:'Overhead Press (OHP)',equip:'barbell',level:2,
+ muscle:['الكتف الأمامي والجانبي'],sec:['الترابيزيوس','الترايسبس'],
+ desc:'الملك لتمارين الكتف — يبني الحجم والقوة الرأسية',
+ tags:['كتف','بار','قوة'],duration:'6-10 تكرار',
+ video:'https://www.youtube.com/embed/2yjwXTZQDDI',
+ steps:['أمسك البار بعرض الكتفين أو أوسع قليلاً','البار عند مستوى الصدر العلوي','ادفع البار للأعلى بشكل رأسي مباشراً','ثبّت رأسك للخلف أثناء مرور البار','قفل الكوعين في الأعلى وارجع ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'البار فقط أو دمبلز. 3×10'},{lv:'🟡 متوسط',t:'50-60% وزن جسمك. 4×8'},{lv:'🟠 متقدم',t:'70%+. 5×5'},{lv:'🔴 احترافي',t:'Push Press للتخطي. 5×3'}],
+ tips:['شدّ عضلات البطن طول الوقت','لا تميل للخلف','الكوعين للأمام قليلاً في البداية']},
+
+{id:12,type:'shoulders',icon:'🏋️',name:'Lateral Raise (رفع جانبي)',equip:'dumbbell',level:1,
+ muscle:['الكتف الجانبي'],sec:[],
+ desc:'أفضل تمرين لعرض الكتفين وتشكيلها',
+ tags:['كتف جانبي','دمبلز','عزل'],duration:'12-15 تكرار',
+ video:'https://www.youtube.com/embed/3VcKaXpzqRo',
+ steps:['قف مع الدمبلز على جانبيك','انحنِ للأمام طفيف جداً','ارفع ذراعيك للجانبين حتى مستوى الكتفين','كوعيك ينبغي أن يكون أعلى من رسغيك','انزل ببطء وتحكم'],
+ prog:[{lv:'🟢 مبتدئ',t:'دمبل خفيف جداً. 3×15 ببطء'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×12'},{lv:'🟠 متقدم',t:'Drop set أو 21s. 4×12'},{lv:'🔴 احترافي',t:'Cable lateral raise. 4×15 بكل الزوايا'}],
+ tips:['الكتف يرتفع لا الرسغ','لا ترفع فوق مستوى الكتف','وزن خفيف وتحكم = نتيجة أحسن من ثقيل وشكل غلط']},
+
+{id:13,type:'shoulders',icon:'🏋️',name:'Face Pull (فيس بول)',equip:'cable',level:1,
+ muscle:['الكتف الخلفي','الروم'],sec:['الترابيزيوس'],
+ desc:'تمرين ضروري لصحة الكتف وإصلاح الوضعية — كثيراً ما يُهمل',
+ tags:['كتف خلفي','كيبل','صحة'],duration:'15-20 تكرار',
+ video:'https://www.youtube.com/embed/rep-qVOkqgk',
+ steps:['اضبط الكيبل على مستوى الوجه أو أعلى','استخدم حبل الروب','اشد نحو وجهك مع فتح الذراعين للجانبين','كوعيك لازم يكون أعلى من اليدين','ثبّت وارجع ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف جداً. 3×20'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×15'},{lv:'🟠 متقدم',t:'أضف دوران خارجي للذراع. 4×15'},{lv:'🔴 احترافي',t:'Band Pull Apart مضاف. 4×20'}],
+ tips:['افعله في كل تمرين — مش بس كتف','وزن خفيف وتحكم أفضل من وزن ثقيل','ده بيحمي كتفيك من الإصابة']},
+
+{id:14,type:'shoulders',icon:'🏋️',name:'Arnold Press',equip:'dumbbell',level:2,
+ muscle:['الكتف بالكامل'],sec:['الترايسبس'],
+ desc:'ابتكره أرنولد نفسه — يغطي الكتف الأمامي والجانبي في حركة واحدة',
+ tags:['كتف','دمبلز','شامل'],duration:'8-12 تكرار',
+ video:'https://www.youtube.com/embed/6Z15_WdXmVw',
+ steps:['اجلس مع الدمبلز أمام وجهك بقبضة عكسية','افتح الذراعين للجانبين بينما تدور القبضة للخارج','ادفع للأعلى مع إكمال الدوران','القبضة تكون للخارج في أعلى نقطة','اعكس الحركة للنزول'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف مع تعلم الدوران. 3×10'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'وزن ثقيل. 4×8'},{lv:'🔴 احترافي',t:'Seated + Unilateral. 4×8 لكل جهة'}],
+ tips:['الحركة الدورانية هي سر الفاعلية','اجلس مستقيماً لا تميل للخلف','ابدأ بوزن أخف مما تعتقد']},
+
+// ─────────── ARMS ───────────
+{id:15,type:'arms',icon:'💪',name:'Bicep Curl (بايسبس كيرل)',equip:'dumbbell',level:1,
+ muscle:['البايسبس'],sec:['البراكياليس'],
+ desc:'التمرين الكلاسيكي الأشهر لبناء البايسبس وإبرازها',
+ tags:['بايسبس','دمبلز','عزل'],duration:'10-15 تكرار',
+ video:'https://www.youtube.com/embed/ykJmrZ5v0Oo',
+ steps:['قف أو اجلس مع الدمبلز على جانبيك','الكوعين ثابتان بجانب جسمك','ارفع الدمبلز نحو كتفيك مع دوران رسغيك للخارج','ثبّت في الأعلى وانقبض','انزل ببطء مع مقاومة'],
+ prog:[{lv:'🟢 مبتدئ',t:'دمبل خفيف. 3×12 ببطء'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'Hammer Curl + Incline. 4×10'},{lv:'🔴 احترافي',t:'21s أو Preacher Curl. 4×8'}],
+ tips:['الكوعين ثابتان لا يتحركان للأمام','أنت ترفع الدمبل لا تتأرجح','التمديد الكامل في الأسفل مهم']},
+
+{id:16,type:'arms',icon:'💪',name:'Tricep Pushdown (ترايسبس)',equip:'cable',level:1,
+ muscle:['الترايسبس'],sec:[],
+ desc:'أفضل تمرين عزل للترايسبس — 2/3 حجم ذراعك!',
+ tags:['ترايسبس','كيبل','عزل'],duration:'12-15 تكرار',
+ video:'https://www.youtube.com/embed/2-LAMcpzODU',
+ steps:['اضبط الكيبل في الأعلى مع مقبض V-bar أو روب','قف قريب من الجهاز مع أمال للأمام طفيف','الكوعين ثابتان بجانب جسمك','ادفع المقبض للأسفل حتى تمديد كامل','ارجع ببطء حتى زاوية 90 درجة'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف. 3×15'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×12'},{lv:'🟠 متقدم',t:'Overhead Tricep Extension مضاف. 4×12'},{lv:'🔴 احترافي',t:'Close Grip Bench Press. 4×8'}],
+ tips:['الكوعين لا يتحركان','التمديد الكامل في الأسفل','حافظ على الجسم المستقيم']},
+
+{id:17,type:'arms',icon:'💪',name:'Skull Crushers (ترايسبس)',equip:'barbell',level:2,
+ muscle:['الترايسبس الرأس الطويل'],sec:['الترايسبس كامل'],
+ desc:'تمرين قوي لبناء الرأس الطويل للترايسبس وإعطاء الذراع ضخامة',
+ tags:['ترايسبس','بار','بنش'],duration:'8-12 تكرار',
+ video:'https://www.youtube.com/embed/d_KZxkY_5cM',
+ steps:['استلقِ على البنش مع البار أو EZ bar','مدّ ذراعيك للأعلى فوق وجهك','انحنِ الكوعين فقط ونزّل البار نحو جبهتك','ثبّت الكوعين ثابتة طول الوقت','ارفع للأعلى وقفل الكوعين'],
+ prog:[{lv:'🟢 مبتدئ',t:'EZ Bar خفيف. 3×12'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'Dumbbell version أو Incline. 4×10'},{lv:'🔴 احترافي',t:'Giant set مع Pushdown. 4×8'}],
+ tips:['اسم التمرين تحذير — لا تنزل على جبهتك!','الكوعين ثابتان للداخل','توقف قبل القفل للحفاظ على التوتر']},
+
+{id:18,type:'arms',icon:'💪',name:'Hammer Curl',equip:'dumbbell',level:1,
+ muscle:['البراكياليس','البايسبس'],sec:['الساعد'],
+ desc:'يبني سمك الذراع والبراكياليس الذي يدفع البايسبس للأعلى',
+ tags:['بايسبس','براكياليس','دمبلز'],duration:'10-12 تكرار',
+ video:'https://www.youtube.com/embed/TwD-YGVP4Bk',
+ steps:['قف مع الدمبلز بقبضة محايدة (الإبهام للأعلى)','الكوعين ثابتان بجانب جسمك','ارفع الدمبل مع الحفاظ على القبضة المحايدة','لا تدور رسغيك مثل الكيرل العادي','انزل ببطء'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن خفيف. 3×12'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×10'},{lv:'🟠 متقدم',t:'Cross-body Hammer Curl. 4×10'},{lv:'🔴 احترافي',t:'Cable Hammer Curl. 4×12'}],
+ tips:['القبضة محايدة طول الوقت','الكوعين لا تتحرك','ذراع واحدة أو اثنين معاً — الاثنين شغالين']},
+
+// ─────────── LEGS ───────────
+{id:19,type:'legs',icon:'🦵',name:'Squat (سكوات)',equip:'bodyweight',level:1,
+ muscle:['الرباعية','المؤخرة'],sec:['الهامسترينج','الساق'],
+ desc:'ملك تمارين الأرجل — يبني كتلة وقوة لا تصدق',
+ tags:['أرجل','رباعية','مؤخرة'],duration:'10-15 تكرار',
+ video:'https://www.youtube.com/embed/gsNoPYwWXeM',
+ steps:['قف بأقدام عرض الكتفين أو أوسع','أصابعك للخارج 30-45 درجة','خذ نفس عميق وأنزل مؤخرتك للخلف والأسفل','الركبتين تتبع اتجاه الأصابع','الظهر مستقيم وصدر للأمام','ارجع للأعلى بدفع الكعبين'],
+ prog:[{lv:'🟢 مبتدئ',t:'Goblet Squat. 3×12'},{lv:'🟡 متوسط',t:'Barbell Back Squat. 4×10'},{lv:'🟠 متقدم',t:'Front Squat. 4×8'},{lv:'🔴 احترافي',t:'Pause Squat أو Pistol Squat. 4×6'}],
+ tips:['الكعب لا يرتفع عن الأرض','الركبة لا تنهار للداخل','نفس عميق قبل كل تكرار']},
+
+{id:20,type:'legs',icon:'🦵',name:'Romanian Deadlift (RDL)',equip:'barbell',level:2,
+ muscle:['الهامسترينج','المؤخرة'],sec:['الظهر السفلي'],
+ desc:'أفضل تمرين للهامسترينج والمؤخرة — يبني امتداد رائع للأرجل',
+ tags:['هامسترينج','مؤخرة','بار'],duration:'8-12 تكرار',
+ video:'https://www.youtube.com/embed/JCXUYuzwNrM',
+ steps:['قف مع البار أو الدمبلز أمامك','انحنِ للأمام من الوركين مع ظهر مستقيم','أنزل الوزن قريباً من ساقيك','حتى تشعر بإطالة في الهامسترينج','ادفع الوركين للأمام للرجوع للوقوف'],
+ prog:[{lv:'🟢 مبتدئ',t:'Dumbbell RDL. 3×12'},{lv:'🟡 متوسط',t:'Barbell RDL. 4×10'},{lv:'🟠 متقدم',t:'Single Leg RDL. 4×8 لكل جهة'},{lv:'🔴 احترافي',t:'Deficit RDL. 4×8'}],
+ tips:['الظهر مستقيم طول الوقت','الوزن قريب من الساقين','ابدأ بوزن خفيف لتعلم الحركة']},
+
+{id:21,type:'legs',icon:'🦵',name:'Lunge (لانج)',equip:'bodyweight',level:1,
+ muscle:['الرباعية','المؤخرة'],sec:['الهامسترينج','الساق'],
+ desc:'تمرين الخطوة الكلاسيكي لكل عضلات الأرجل بشكل متوازن',
+ tags:['أرجل','رباعية','توازن'],duration:'10-12 تكرار لكل رجل',
+ video:'https://www.youtube.com/embed/QOVaHwm-Q6U',
+ steps:['قف منتصباً مع اليدين على الخاصرة','خطوة للأمام بقدمك اليمنى','انزل حتى ركبتك اليسرى تكاد تلمس الأرض','الركبة الأمامية لا تتجاوز أصابع قدمك','ارجع للوقوف وكرر للجهة الأخرى'],
+ prog:[{lv:'🟢 مبتدئ',t:'Static Lunge بثبات. 3×10'},{lv:'🟡 متوسط',t:'Walking Lunges. 3×12'},{lv:'🟠 متقدم',t:'Reverse Lunge مع دمبلز. 4×10'},{lv:'🔴 احترافي',t:'Bulgarian Split Squat. 4×8 لكل رجل'}],
+ tips:['الجذع مستقيم لا يميل للأمام','الركبة الخلفية للأسفل لا للأمام','توزيع الوزن بالتساوي']},
+
+{id:22,type:'legs',icon:'🦵',name:'Leg Press',equip:'machine',level:1,
+ muscle:['الرباعية','المؤخرة'],sec:['الهامسترينج'],
+ desc:'تمرين الجهاز الأكثر أماناً للأرجل — مثالي للمبتدئين والوزن الثقيل',
+ tags:['أرجل','جهاز','رباعية'],duration:'10-15 تكرار',
+ video:'https://www.youtube.com/embed/IZxyjW7MPJQ',
+ steps:['اجلس على الجهاز مع ظهر مستقيم على المقعد','ضع قدميك في المنتصف بعرض الكتفين','أطلق الأمان وانزل الوزن ببطء','الركبتين لا تتجاوزان 90 درجة','ادفع بالكامل بدون قفل الركبتين في الأعلى'],
+ prog:[{lv:'🟢 مبتدئ',t:'وزن الآلة فقط. 3×15'},{lv:'🟡 متوسط',t:'وزن متوسط. 4×12'},{lv:'🟠 متقدم',t:'High foot placement للمؤخرة. 4×10'},{lv:'🔴 احترافي',t:'Single Leg Press. 4×10 لكل رجل'}],
+ tips:['لا تقفل الركبتين في الأعلى','ظهرك ملاصق للمقعد طول الوقت','الأمان أهم من الوزن الثقيل']},
+
+{id:23,type:'legs',icon:'🦵',name:'Calf Raise (ساق)',equip:'bodyweight',level:1,
+ muscle:['الساق الخلفية (Gastrocnemius)'],sec:['Soleus'],
+ desc:'التمرين الوحيد المخصص لعضلة الساق — لا تهملها!',
+ tags:['ساق','كالف','بدون معدات'],duration:'15-25 تكرار',
+ video:'https://www.youtube.com/embed/-M4-G8p1fCI',
+ steps:['قف على حافة درجة مع الكعبين في الهواء','يمكن الإمساك بشيء للتوازن','ارفع نفسك على أصابع قدميك بالكامل','ثبّت ثانية في الأعلى','انزل الكعب للأسفل ببطء تحت مستوى الحافة'],
+ prog:[{lv:'🟢 مبتدئ',t:'Calf Raise على الأرض. 3×20'},{lv:'🟡 متوسط',t:'على حافة درجة. 4×15'},{lv:'🟠 متقدم',t:'أضف وزن أو Single Leg. 4×15'},{lv:'🔴 احترافي',t:'Seated + Standing + Donkey. 4×20 لكل'}],
+ tips:['التمديد الكامل في الأسفل مهم جداً','ببطء للأسفل = إطالة أحسن','الساق صعبة وتحتاج حجم تمرين كبير']},
+
+// ─────────── CORE ───────────
+{id:24,type:'core',icon:'🌀',name:'Plank (بلانك)',equip:'bodyweight',level:1,
+ muscle:['الكور العميق (Transverse Abdominis)'],sec:['الكتف','المؤخرة'],
+ desc:'ملك تمارين الثبات — يقوي العضلة العميقة وحماية العمود الفقري',
+ tags:['كور','ثبات','بدون معدات'],duration:'20-60 ثانية',
+ video:'https://www.youtube.com/embed/ASdvN_XEl_c',
+ steps:['انبطح وارفع على كوعيك وأصابع قدميك','جسمك خط مستقيم من الرأس للعقب','شدّ البطن والمؤخرة بقوة','لا تسمح للوركين بالارتفاع أو الانهيار','انظر للأرض ورقبتك محايدة'],
+ prog:[{lv:'🟢 مبتدئ',t:'على الركبتين. 3×20 ثانية'},{lv:'🟡 متوسط',t:'كامل على الكوعين. 3×45 ثانية'},{lv:'🟠 متقدم',t:'على اليدين. 3×60 ثانية'},{lv:'🔴 احترافي',t:'RKC Plank أو يد واحدة. 3×45 ثانية'}],
+ tips:['الجودة أهم من الوقت','تنفس بانتظام لا تحبس نفسك','انقباض المؤخرة يساعد على الثبات']},
+
+{id:25,type:'core',icon:'🌀',name:'Dead Bug',equip:'bodyweight',level:2,
+ muscle:['الكور العميق'],sec:['الحجاب الحاجز'],
+ desc:'تمرين ذكي يعمل على التنسيق بين الأطراف مع ثبات العمود الفقري',
+ tags:['كور','تنسيق','ظهر'],duration:'8-12 تكرار لكل جهة',
+ video:'https://www.youtube.com/embed/4XLEnwUr1d8',
+ steps:['استلقِ على ظهرك وارفع ذراعيك للسماء','ارفع ساقيك بزاوية 90 درجة','اضغط أسفل ظهرك على الأرض بقوة','امدد ذراعك اليسرى وساقك اليمنى في نفس الوقت','ارجع وبدّل الجهة'],
+ prog:[{lv:'🟢 مبتدئ',t:'حرّك الساقين فقط. 3×6'},{lv:'🟡 متوسط',t:'ذراع وساق معاً. 3×8'},{lv:'🟠 متقدم',t:'أضف دمبل في اليد. 4×10'},{lv:'🔴 احترافي',t:'Dead Bug مع بالون. 4×12'}],
+ tips:['أسفل الظهر ملصق بالأرض دايماً','تنفس للخارج وأنت تمد','إذا ارتفع الظهر اقلل نطاق الحركة']},
+
+{id:26,type:'core',icon:'🌀',name:'Mountain Climbers',equip:'bodyweight',level:2,
+ muscle:['الكور','الحوض'],sec:['الكتف','الكارديو'],
+ desc:'تمرين ديناميكي يجمع بين الكور والكارديو في نفس الوقت',
+ tags:['كور','كارديو','حوض'],duration:'30-60 ثانية',
+ video:'https://www.youtube.com/embed/nmwgirgXLYM',
+ steps:['ابدأ من وضعية الضغط','جسمك خط مستقيم','أحضر ركبتك نحو صدرك بسرعة','اعكس مع الساق الأخرى','تبادل سريع كأنك تجري في مكانك'],
+ prog:[{lv:'🟢 مبتدئ',t:'ببطء. 3×10 لكل رجل'},{lv:'🟡 متوسط',t:'سرعة متوسطة. 3×30 ثانية'},{lv:'🟠 متقدم',t:'سريع + Cross Body. 3×45 ثانية'},{lv:'🔴 احترافي',t:'أقصى سرعة. 4×60 ثانية'}],
+ tips:['الوركين مستوية لا ترتفع','إيقاع منتظم أفضل','الحركة من الحوض لا من الظهر']},
+
+{id:27,type:'core',icon:'🌀',name:'Ab Wheel Rollout',equip:'machine',level:3,
+ muscle:['الكور الكامل'],sec:['الظهر السفلي','الكتف'],
+ desc:'أصعب وأقوى تمارين البطن — يبني كور من حديد',
+ tags:['بطن','كور','متقدم'],duration:'5-10 تكرار',
+ video:'https://www.youtube.com/embed/lS1uQdMq0_4',
+ steps:['ابدأ على ركبتيك مع العجلة أمامك','اشدّ عضلات البطن بقوة','دحرج العجلة للأمام ببطء','امتد قدر استطاعتك دون لمس الأرض بجسمك','اشد العجلة للخلف بقوة الكور'],
+ prog:[{lv:'🟢 مبتدئ',t:'على الركبتين، نطاق صغير. 3×5'},{lv:'🟡 متوسط',t:'على الركبتين، نطاق كامل. 4×8'},{lv:'🟠 متقدم',t:'من الوقوف، نطاق صغير. 3×5'},{lv:'🔴 احترافي',t:'من الوقوف، نطاق كامل. 4×10'}],
+ tips:['لا تسقط بظهرك — هذا ألم وليس تمريناً','ابدأ بنطاق صغير دايماً','هو تمرين يتحسن ببطء — صبر']},
+
+// ─────────── STATIC STRETCHING ───────────
+{id:28,type:'static',icon:'🧘',name:'إطالة الهامسترينج',equip:'bodyweight',level:1,
+ muscle:['الفخذ الخلفي'],sec:['أسفل الظهر'],
+ desc:'إطالة أساسية لعضلات الفخذ الخلفية — تقلل ألم الظهر وتحسن المرونة',
+ tags:['هامسترينج','مرونة','ظهر'],duration:'30-60 ثانية',
+ video:'https://www.youtube.com/embed/8BHnAROFBSo',
+ steps:['اجلس على الأرض وامدد ساقيك أمامك','ظهرك مستقيم من الوركين','انحنِ للأمام ببطء نحو أصابعك','توقف عند الإحساس بشد لطيف','ثبّت وتنفس بعمق'],
+ prog:[{lv:'🟢 مبتدئ',t:'امدد يديك للأمام. 20 ثانية'},{lv:'🟡 متوسط',t:'امسك كاحلك. 40 ثانية'},{lv:'🟠 متقدم',t:'امسك أصابعك. 60 ثانية'},{lv:'🔴 احترافي',t:'Single Leg. 60 ثانية لكل رجل'}],
+ tips:['انحنِ من الوركين لا من الظهر','لا تنبض أو تتأرجح','الألم يعني تجاوزت الحد']},
+
+{id:29,type:'static',icon:'🧘',name:'وضعية الحمامة (Pigeon)',equip:'bodyweight',level:2,
+ muscle:['الورك الأمامي','المؤخرة'],sec:['الفخذ الخلفي'],
+ desc:'إطالة عميقة للورك — تفيد من يجلس كثيراً',
+ tags:['ورك','مرونة','مؤخرة'],duration:'45-90 ثانية',
+ video:'https://www.youtube.com/embed/kd2nmJVbmHM',
+ steps:['ابدأ من الكلب أو الضغط','أحضر قدمك اليمنى للأمام بين يديك','أنزل ركبتك اليسرى للأرض','قدمك اليمنى أمامية مع الحوض منخفض','يديك للأمام وصدرك ينحني للأرض'],
+ prog:[{lv:'🟢 مبتدئ',t:'مخدة تحت الورك. 30 ثانية'},{lv:'🟡 متوسط',t:'بدون مخدة. 60 ثانية'},{lv:'🟠 متقدم',t:'جذع للأمام. 90 ثانية'},{lv:'🔴 احترافي',t:'Pigeon مع إطالة ظهر للخلف'}],
+ tips:['لا تضغط على ركبتك إذا كانت مؤلمة','ابدأ ببطء شديد','التنفس يساعد على الاسترخاء']},
+
+{id:30,type:'static',icon:'🧘',name:'إطالة الصدر (Doorway)',equip:'bodyweight',level:1,
+ muscle:['الصدر'],sec:['الكتف الأمامي'],
+ desc:'إطالة ضرورية لمن يجلس أمام الشاشة — تصحح الوضعية',
+ tags:['صدر','كتف','وضعية'],duration:'30-60 ثانية',
+ video:'https://www.youtube.com/embed/MzKqJbxVOdE',
+ steps:['قف أمام مدخل باب','ارفع ذراعيك بزاوية 90 درجة','ضع كفيك على إطار الباب','خطوة للأمام ببطء','حافظ على ظهر مستقيم وصدر للأمام'],
+ prog:[{lv:'🟢 مبتدئ',t:'ذراعان بـ 90 درجة. 20 ثانية'},{lv:'🟡 متوسط',t:'ذراعان بـ 120 درجة. 40 ثانية'},{lv:'🟠 متقدم',t:'يد واحدة مع دوران. 30 ثانية لكل'},{lv:'🔴 احترافي',t:'فوم رولر على الصدر. 60 ثانية'}],
+ tips:['لا تنحنِ ظهرك للأمام','تنفس بعمق','جرب زوايا مختلفة للذراع']},
+
+// ─────────── DYNAMIC STRETCHING ───────────
+{id:31,type:'dynamic',icon:'🔄',name:'دوائر الورك (Hip Circles)',equip:'bodyweight',level:1,
+ muscle:['الورك'],sec:['أسفل الظهر'],
+ desc:'تنشيط مفصل الورك في كل الاتجاهات — ضروري قبل أي تمرين أرجل',
+ tags:['ورك','إحماء','مرونة'],duration:'10 تكرار لكل اتجاه',
+ video:'https://www.youtube.com/embed/ZC3RjNj8a0k',
+ steps:['قف بأقدام عرض الكتفين','يديك على الخاصرة','حرّك وركيك في دائرة كاملة','كبّر الدائرة تدريجياً','اعكس الاتجاه بعد 10 تكرارات'],
+ prog:[{lv:'🟢 مبتدئ',t:'دوائر صغيرة. 5 تكرار لكل اتجاه'},{lv:'🟡 متوسط',t:'دوائر كبيرة. 10 تكرار'},{lv:'🟠 متقدم',t:'Fire Hydrant على ساق واحدة. 12 تكرار'},{lv:'🔴 احترافي',t:'Lunge Hip Circle. 15 تكرار'}],
+ tips:['الحركة من الورك مش الظهر','ابدأ صغير وكبّر','اعمله إحماء قبل تمرين الأرجل']},
+
+{id:32,type:'dynamic',icon:'🔄',name:"World's Greatest Stretch",equip:'bodyweight',level:2,
+ muscle:['الورك','الصدر','العمود الفقري'],sec:['الهامسترينج','الكتف'],
+ desc:'اسمه يقول كل شيء — أشمل تمرين إحماء ديناميكي موجود',
+ tags:['شامل','ورك','صدر','إحماء'],duration:'5-8 تكرار لكل جهة',
+ video:'https://www.youtube.com/embed/poSE5k7aVYE',
+ steps:['ابدأ من اللانج — قدم يمنى للأمام','يدك اليسرى على الأرض بجانب قدمك اليمنى','افتح يدك اليمنى للسماء مع دوران الجذع','نزّل يدك اليمنى وادفع وركيك للخلف','ارجع وكرر للجهة التانية'],
+ prog:[{lv:'🟢 مبتدئ',t:'ببطء مع توقف في كل وضعية. 3 تكرار'},{lv:'🟡 متوسط',t:'تدفق سلس. 5 تكرار لكل جهة'},{lv:'🟠 متقدم',t:'أضف دوران كامل للجذع. 8 تكرار'},{lv:'🔴 احترافي',t:'بسرعة متوسطة + ركبة للصدر. 10 تكرار'}],
+ tips:['خذ وقتك في البداية','تنفس عميق مع كل دوران','من أفضل تمارين الإحماء']},
+
+{id:33,type:'dynamic',icon:'🔄',name:'Leg Swings (إرجاح الساقين)',equip:'bodyweight',level:1,
+ muscle:['الفخذ','الورك'],sec:['الهامسترينج'],
+ desc:'تنشيط ديناميكي للفخذ والورك قبل تمارين الأرجل',
+ tags:['فخذ','ورك','إحماء'],duration:'10-15 تكرار لكل اتجاه',
+ video:'https://www.youtube.com/embed/MLjZ3bM-9Ro',
+ steps:['قف بجانب حائط ويدك عليه للدعم','ارفع الساق الداخلية وأرجحها للأمام والخلف','ابدأ بنطاق صغير وكبّره','حافظ على جذع مستقيم','انتقل للإرجاح الجانبي'],
+ prog:[{lv:'🟢 مبتدئ',t:'إرجاح منخفض. 8 تكرار'},{lv:'🟡 متوسط',t:'إرجاح متوسط + جانبي. 12 تكرار'},{lv:'🟠 متقدم',t:'إرجاح عالي + دوران. 15 تكرار'},{lv:'🔴 احترافي',t:'بدون دعم + ذراعين. 20 تكرار'}],
+ tips:['ابدأ منخفض وارفع تدريجياً','الساق المرجوحة مسترخية','لا تستعمل الزخم الزيادة']},
+
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentTab = 'all';
+let currentEquip = 'all';
+let currentLevel = 'all';
+
+const tabNames = {
+  all:'كل التمارين', chest:'الصدر', back:'الظهر', shoulders:'الأكتاف',
+  arms:'الذراعين', legs:'الأرجل', core:'الكور', static:'إطالة ثابتة', dynamic:'إطالة حركية'
+};
+const tabIcons = {
+  all:'💪', chest:'🫀', back:'🔙', shoulders:'🏋️',
+  arms:'💪', legs:'🦵', core:'🌀', static:'🧘', dynamic:'🔄'
+};
+const equipNames = {bodyweight:'بدون معدات', dumbbell:'دمبلز', barbell:'بارات', machine:'أجهزة', cable:'كيبل'};
+const typeColors = {
+  chest:'#ef4444', back:'#3b82f6', shoulders:'#f59e0b',
+  arms:'#ec4899', legs:'#22c55e', core:'#7c3aed',
+  static:'#06b6d4', dynamic:'#f97316'
+};
+
+// ============================================================
+//  FILTER CHIPS
+// ============================================================
+function buildFilterChips() {
+  const row = document.getElementById('filterRow');
+  const tabs = ['all','chest','back','shoulders','arms','legs','core','static','dynamic'];
+  row.innerHTML = tabs.map(t =>
+    `<button class="chip ${t===currentTab?'active':''}" onclick="setTabChip('${t}',this)">${tabIcons[t]} ${tabNames[t]}</button>`
+  ).join('');
+}
+
+function setTabChip(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // sync sidebar
+  document.querySelectorAll('.sidebar-btn').forEach(b => {
+    const onclick = b.getAttribute('onclick') || '';
+    if (onclick.includes(`'${tab}'`)) { b.classList.add('active'); }
+    else if (onclick.startsWith('setTab')) { b.classList.remove('active'); }
+  });
+  render();
+}
+
+// ============================================================
+//  SIDEBAR CONTROLS
+// ============================================================
+function setTab(tab, btn) {
+  currentTab = tab;
+  document.querySelectorAll('.sidebar-btn').forEach(b => {
+    if ((b.getAttribute('onclick')||'').startsWith('setTab')) b.classList.remove('active');
+  });
+  btn.classList.add('active');
+  // sync chips
+  buildFilterChips();
+  render();
+}
+
+function setEquip(equip, btn) {
+  currentEquip = equip;
+  document.querySelectorAll('[id^="eq-"]').forEach(b => b.style.color = '');
+  btn.style.color = 'var(--accent)';
+  render();
+}
+
+function setLevel(lv, btn) {
+  currentLevel = lv;
+  document.querySelectorAll('[id^="lv-"]').forEach(b => b.style.color = '');
+  btn.style.color = 'var(--accent)';
+  render();
+}
+
+// ============================================================
+//  COUNT BADGES
+// ============================================================
+function updateCounts(data) {
+  const types = ['chest','back','shoulders','arms','legs','core','static','dynamic'];
+  document.getElementById('cnt-all').textContent = data.length;
+  types.forEach(t => {
+    const el = document.getElementById('cnt-'+t);
+    if (el) el.textContent = data.filter(e=>e.type===t).length;
+  });
+  document.getElementById('totalCount').textContent = exercises.length;
+}
+
+// ============================================================
+//  RENDER
+// ============================================================
+function getFiltered() {
+  const search = (document.getElementById('searchInput').value||'').toLowerCase();
+  return exercises.filter(e => {
+    const matchTab = currentTab==='all' || e.type===currentTab;
+    const matchEquip = currentEquip==='all' || e.equip===currentEquip;
+    const matchLevel = currentLevel==='all' || String(e.level)===currentLevel;
+    const matchSearch = !search || e.name.toLowerCase().includes(search) || e.tags.some(t=>t.toLowerCase().includes(search)) || (e.desc||'').toLowerCase().includes(search);
+    return matchTab && matchEquip && matchLevel && matchSearch;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  updateCounts(filtered);
+  const container = document.getElementById('container');
+  container.innerHTML = '';
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="no-results"><div class="em">🔍</div><p>مفيش نتائج — جرب كلمة تانية أو غيّر الفلتر</p></div>`;
+    return;
+  }
+
+  // Group by type
+  const typeOrder = ['chest','back','shoulders','arms','legs','core','static','dynamic'];
+  const typesToShow = currentTab==='all' ? typeOrder : [currentTab];
+  const badgeStyleMap = {
+    chest:'background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.3)',
+    back:'background:rgba(59,130,246,0.15);color:#60a5fa;border:1px solid rgba(59,130,246,0.3)',
+    shoulders:'background:rgba(245,158,11,0.15);color:#fcd34d;border:1px solid rgba(245,158,11,0.3)',
+    arms:'background:rgba(236,72,153,0.15);color:#f472b6;border:1px solid rgba(236,72,153,0.3)',
+    legs:'background:rgba(34,197,94,0.15);color:#4ade80;border:1px solid rgba(34,197,94,0.3)',
+    core:'background:rgba(124,58,237,0.15);color:#a78bfa;border:1px solid rgba(124,58,237,0.3)',
+    static:'background:rgba(6,182,212,0.15);color:#22d3ee;border:1px solid rgba(6,182,212,0.3)',
+    dynamic:'background:rgba(249,115,22,0.15);color:#fb923c;border:1px solid rgba(249,115,22,0.3)',
+  };
+  const typeDisplayNames = {
+    chest:'الصدر — Chest', back:'الظهر — Back', shoulders:'الأكتاف — Shoulders',
+    arms:'الذراعين — Arms', legs:'الأرجل — Legs', core:'الكور — Core',
+    static:'إطالة ثابتة — Static', dynamic:'إطالة حركية — Dynamic'
+  };
+
+  typesToShow.forEach(type => {
+    const group = filtered.filter(e => e.type===type);
+    if (!group.length) return;
+
+    const section = document.createElement('div');
+    section.innerHTML = `
+      <div class="sec-title">
+        <h2>${tabIcons[type]} ${typeDisplayNames[type]}</h2>
+        <div class="line"></div>
+        <span class="badge" style="${badgeStyleMap[type]}">${group.length} تمرين</span>
+      </div>
+      <div class="cards-grid">${group.map(cardHTML).join('')}</div>
+    `;
+    container.appendChild(section);
+  });
+}
+
+function equipLabel(equip) {
+  const map = {bodyweight:'🤸 بدون معدات', dumbbell:'🏋️ دمبلز', barbell:'⚡ بار', machine:'🔧 جهاز', cable:'🔗 كيبل'};
+  const colors = {bodyweight:'var(--green)', dumbbell:'var(--yellow)', barbell:'var(--accent2)', machine:'var(--accent)', cable:'var(--pink)'};
+  return {label:map[equip]||equip, color:colors[equip]||'var(--text-dim)'};
+}
+
+function cardHTML(ex) {
+  const eq = equipLabel(ex.equip);
+  const dots = [1,2,3].map(i=>`<div class="dot ${i<=ex.level?'on':''}"></div>`).join('');
+  const color = typeColors[ex.type] || 'var(--accent)';
+  return `
+    <div class="card" onclick="openModal(${ex.id})">
+      <div class="card-bar" style="background:linear-gradient(90deg,${color},${color}88)"></div>
+      <div class="card-body">
+        <div class="card-top">
+          <div class="card-icon" style="background:${color}18">${ex.icon}</div>
+          <div class="card-meta">
+            <div class="level-dots">${dots}</div>
+            <span class="equip-badge" style="background:${eq.color}18;color:${eq.color};border:1px solid ${eq.color}30;font-size:10px;padding:2px 8px;border-radius:100px;">${eq.label}</span>
+          </div>
+        </div>
+        <h3>${ex.name}</h3>
+        <p class="card-desc">${ex.desc}</p>
+        <div class="card-tags">${ex.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+      <div class="card-footer">
+        <div><span>المدة: </span><strong>${ex.duration}</strong></div>
+        <button class="see-btn" onclick="event.stopPropagation();openModal(${ex.id})">شوف الطريقة ←</button>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+//  MODAL
+// ============================================================
+function openModal(id) {
+  const ex = exercises.find(e=>e.id===id);
+  if (!ex) return;
+
+  const color = typeColors[ex.type] || 'var(--accent)';
+  document.getElementById('mTitle').innerHTML = `<span style="color:${color}">${ex.icon}</span> ${ex.name}`;
+
+  const stepsHtml = ex.steps.map((s,i)=>`
+    <div class="step">
+      <div class="step-n" style="background:${color}">${i+1}</div>
+      <p>${s}</p>
+    </div>`).join('');
+
+  const levelColors = ['lv1','lv2','lv3','lv4'];
+  const progHtml = ex.prog.map((p,i)=>`
+    <div class="prog-card">
+      <div class="prog-lv ${levelColors[i]}">${p.lv}</div>
+      <p>${p.t}</p>
+    </div>`).join('');
+
+  const tipsHtml = ex.tips.map(t=>`<div class="tip">${t}</div>`).join('');
+
+  const primaryMuscles = ex.muscle.map(m=>`<span class="muscle-tag muscle-primary">${m}</span>`).join('');
+  const secMuscles = (ex.sec||[]).map(m=>`<span class="muscle-tag muscle-secondary">${m}</span>`).join('');
+
+  document.getElementById('mBody').innerHTML = `
+    <div class="video-wrap">
+      <iframe src="${ex.video}?rel=0&modestbranding=1" allowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="modal-sec">
+      <h4>🎯 العضلات المستهدفة</h4>
+      <div class="muscles-row">${primaryMuscles}${secMuscles}</div>
+    </div>
+    <div class="modal-sec">
+      <h4>📋 طريقة التنفيذ</h4>
+      <div class="steps">${stepsHtml}</div>
+    </div>
+    <div class="modal-sec">
+      <h4>📈 التدرج والبروجريشن</h4>
+      <div class="prog-grid">${progHtml}</div>
+    </div>
+    <div class="modal-sec">
+      <h4>💡 نصائح مهمة</h4>
+      <div class="tips">${tipsHtml}</div>
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target===document.getElementById('modalOverlay')) closeModalBtn();
+}
+function closeModalBtn() {
+  // stop iframe video
+  const iframe = document.querySelector('.video-wrap iframe');
+  if (iframe) { const src=iframe.src; iframe.src=''; iframe.src=src; }
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModalBtn(); });
+
+// ============================================================
+//  INIT
+// ============================================================
+buildFilterChips();
+render();
+</script>
+</body>
+</html>
